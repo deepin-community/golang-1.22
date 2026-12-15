@@ -1,3 +1,13 @@
+golang-1.22 (1.22.12-3deepin3) unstable; urgency=medium
+
+  * CVE-2026-56852: unicode/norm 非法 UTF-8 输入可导致 Iter 无限循环（CWE-835）
+    - 回移 x/text v0.39.0 的修复（5ae8e578）：compInfo 对 sz==0 返回
+      size=1 并置 flags=0x80，相关判断改用 isInvalid()，保证输入位置前进
+    - 同步适配 Go 1.22 vendored x/text v0.14.0 的 forminfo.go：flags 按
+      & 0x3f 掩码，避免 v bit 15 落入 0x80 误判 inert 字符为非法
+
+ -- lichenggang <lichenggang@uniontech.com>  Tue, 15 Dec 2026 19:28:29 +0800
+
 golang-1.22 (1.22.12-3deepin2) unstable; urgency=medium
 
   * CVE-2026-111943: crypto/x509 信任撤销不足，Verify 会返回包含已知
